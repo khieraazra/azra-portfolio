@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private portfolio</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6EBE3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221419" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23B4555D'/%3E%3Ctext x='32' y='41' font-family='Georgia' font-size='26' fill='%23FBF4EE' text-anchor='middle'%3EAF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<script>
+  // match the portfolio's saved light/dark choice (falls back to the device setting)
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("azra-theme"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<style>
+  :root {
+    --bg: #F6EBE3; --surface: #FDF8F3; --ink: #38222E; --mute: #8A6B75;
+    --line: rgba(56,34,46,.14); --rose: #B4555D; --rose-deep: #8F3F4C; --honey: #C08A4D;
+    --on-rose: #FDF8F3; --err: #A33A45;
+    --display: "Fraunces", Georgia, serif;
+    --body: "Karla", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  [data-theme="dark"] {
+    --bg: #221419; --surface: #2C1B22; --ink: #F4E7DF; --mute: #BE9AA3;
+    --line: rgba(244,231,223,.14); --rose: #E2929A; --rose-deep: #EFB2B6; --honey: #D9A96C;
+    --on-rose: #2A151B; --err: #F0A0A8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh; min-height: 100svh;
+    display: grid; place-items: center;
+    padding: 1.2rem;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(closest-side at 12% 8%, color-mix(in srgb, var(--honey) 26%, transparent), transparent 70%),
+      radial-gradient(closest-side at 92% 12%, color-mix(in srgb, var(--rose) 24%, transparent), transparent 70%);
+    background-repeat: no-repeat;
+  }
+  .card {
+    width: 100%; max-width: 420px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: clamp(1.6rem, 6vw, 2.4rem);
+    box-shadow: 0 2px 6px rgba(74,40,48,.06), 0 30px 60px -24px rgba(74,40,48,.3);
+    text-align: center;
+  }
+  .lock {
+    display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 1.1rem;
+    border-radius: 16px; color: var(--rose);
+    background: color-mix(in srgb, var(--rose) 12%, transparent);
+  }
+  .brand { font-family: var(--display); font-size: 1.5rem; font-weight: 500; letter-spacing: .01em; }
+  .brand em { color: var(--rose); font-weight: 400; }
+  .eyebrow {
+    margin: .5rem 0 1.4rem;
+    font-family: var(--mono); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--mute);
+  }
+  p.lede { color: var(--mute); font-size: .98rem; margin-bottom: 1.4rem; }
+  form { display: flex; flex-direction: column; gap: .8rem; }
+  .field { position: relative; }
+  input {
+    width: 100%; height: 52px; padding: 0 4.4rem 0 1.1rem;
+    font: inherit; font-size: 1rem; /* 16px+ stops iOS zooming on focus */
+    color: var(--ink); background: transparent;
+    border: 1.5px solid var(--line); border-radius: 99px;
+    outline: none; transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  input:focus { border-color: var(--rose); box-shadow: 0 0 0 4px color-mix(in srgb, var(--rose) 18%, transparent); }
+  input[aria-invalid="true"] { border-color: var(--err); }
+  .toggle {
+    position: absolute; right: .45rem; top: 50%; transform: translateY(-50%);
+    height: 36px; padding: 0 .85rem; border: 0; border-radius: 99px; cursor: pointer;
+    background: transparent; color: var(--mute);
+    font: 600 .82rem var(--body); letter-spacing: .02em;
+  }
+  .toggle:hover { color: var(--rose); }
+  button.go {
+    height: 52px; border: 0; border-radius: 99px; cursor: pointer;
+    background: var(--rose); color: var(--on-rose);
+    font: 600 1rem var(--body); letter-spacing: .015em;
+    box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--rose) 65%, transparent);
+    transition: background .25s ease, transform .2s ease, opacity .2s ease;
+  }
+  button.go:hover { background: var(--rose-deep); }
+  button.go:active { transform: translateY(1px); }
+  button.go[disabled] { opacity: .65; cursor: progress; }
+  .msg { min-height: 1.5em; margin-top: 1rem; font-size: .92rem; color: var(--err); }
+  .shake { animation: shake .4s; }
+  @keyframes shake { 20%,60% { transform: translateX(-6px) } 40%,80% { transform: translateX(6px) } }
+  :focus-visible { outline: 2.5px solid var(--rose); outline-offset: 3px; }
+  input:focus-visible { outline: none; }
+  @media (prefers-reduced-motion: reduce) { .shake { animation: none; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <div class="lock" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor"/></svg>
+  </div>
+  <h1 class="brand">Azra <em>Fakhira</em></h1>
+  <p class="eyebrow">Private portfolio</p>
+  <p class="lede">This portfolio is private. Enter the passcode to continue.</p>
+
+  <form id="gate" autocomplete="off" novalidate>
+    <div class="field">
+      <label for="pass" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Passcode</label>
+      <input id="pass" name="passcode" type="password" placeholder="Passcode" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="msg" required>
+      <button class="toggle" id="toggle" type="button" aria-label="Show passcode" aria-pressed="false">Show</button>
+    </div>
+    <button class="go" id="go" type="submit">Unlock</button>
+  </form>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  <noscript><p class="msg">JavaScript is required to unlock this page.</p></noscript>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("gate"), input = document.getElementById("pass"),
+      go = document.getElementById("go"), msg = document.getElementById("msg"),
+      toggle = document.getElementById("toggle"), card = document.getElementById("card");
+  var KEY = "af-pass";
+  var enc = new TextEncoder();
+  var payload = null;
+
+  function say(text) { msg.textContent = text || ""; }
+  function busy(on) { go.disabled = on; go.textContent = on ? "Unlocking…" : "Unlock"; }
+  function normalise(p) { return p.trim().toLowerCase(); } // not case-sensitive, so phone auto-capitalising can't lock anyone out
+
+  // Fetch the encrypted bundle once, in the background, so it is ready by the time a passcode is typed.
+  function getPayload() {
+    if (!payload) {
+      payload = fetch("payload.enc", { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error("load");
+        return r.arrayBuffer();
+      }).catch(function (e) { payload = null; throw e; });
+    }
+    return payload;
+  }
+
+  async function decrypt(pass) {
+    var buf = new Uint8Array(await getPayload());
+    var salt = buf.slice(0, 16), iv = buf.slice(16, 28), data = buf.slice(28);
+    var base = await crypto.subtle.importKey("raw", enc.encode(normalise(pass)), "PBKDF2", false, ["deriveKey"]);
+    var key = await crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt: salt, iterations: 600000, hash: "SHA-256" },
+      base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    var plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, data); // throws if the passcode is wrong
+    return new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  }
+
+  function show(html) { document.open(); document.write(html); document.close(); }
+
+  async function attempt(pass, silent) {
+    busy(true); say("");
+    try {
+      var html = await decrypt(pass);
+      try { sessionStorage.setItem(KEY, pass); } catch (e) {}
+      show(html);
+    } catch (e) {
+      busy(false);
+      if (e && e.message === "load") { say("Couldn’t load the page. Check your connection and try again."); return; }
+      try { sessionStorage.removeItem(KEY); } catch (x) {}
+      if (silent) return;
+      input.setAttribute("aria-invalid", "true");
+      say("Incorrect passcode. Please try again.");
+      card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      input.select();
+    }
+  }
+
+  if (!window.crypto || !crypto.subtle || typeof DecompressionStream === "undefined") {
+    say(window.isSecureContext === false
+      ? "Please open this page over https:// to unlock it."
+      : "Your browser is too old to unlock this page. Please update it.");
+    go.disabled = true;
+    return;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!input.value.trim()) { say("Enter the passcode."); input.focus(); return; }
+    attempt(input.value, false);
+  });
+  input.addEventListener("input", function () { input.removeAttribute("aria-invalid"); say(""); });
+  toggle.addEventListener("click", function () {
+    var shown = input.type === "text";
+    input.type = shown ? "password" : "text";
+    toggle.textContent = shown ? "Show" : "Hide";
+    toggle.setAttribute("aria-pressed", String(!shown));
+    toggle.setAttribute("aria-label", shown ? "Show passcode" : "Hide passcode");
+    input.focus();
+  });
+
+  getPayload().catch(function () {});
+  input.focus();
+
+  // refreshing the tab shouldn't ask again within the same browsing session
+  var saved = null;
+  try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+  if (saved) attempt(saved, true);
+})();
+</script>
+</body>
+</html>

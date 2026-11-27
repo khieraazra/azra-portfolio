@@ -1,0 +1,7 @@
+.DS_Store
+**/.DS_Store
+.claude/
+scratchpad/
+
+# Readable source stays on this machine only; only the encrypted build is published
+source/
